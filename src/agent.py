@@ -14,9 +14,18 @@ class KnowledgeBaseAgent:
     """
 
     def __init__(self, store: EmbeddingStore, llm_fn: Callable[[str], str]) -> None:
-        # TODO: store references to store and llm_fn
-        pass
+        self.store = store
+        self.llm_fn = llm_fn
 
     def answer(self, question: str, top_k: int = 3) -> str:
-        # TODO: retrieve chunks, build prompt, call llm_fn
-        raise NotImplementedError("Implement KnowledgeBaseAgent.answer")
+        results = self.store.search(question, top_k=top_k)
+        context = "\n\n".join(
+            f"[Nguồn: {result['metadata'].get('doc_id', result['id'])}]\n{result['content']}"
+            for result in results
+        )
+        prompt = (
+            "Trả lời câu hỏi chỉ dựa trên ngữ cảnh bên dưới. "
+            "Nếu ngữ cảnh không đủ, hãy nói rõ là không tìm thấy thông tin.\n\n"
+            f"Ngữ cảnh:\n{context}\n\nCâu hỏi: {question}\nTrả lời:"
+        )
+        return self.llm_fn(prompt)

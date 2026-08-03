@@ -1,5 +1,10 @@
 # K3 — Ngày 7: Nền Tảng Dữ Liệu, Embedding & Vector Store
 
+| STT | Họ và tên | Mã học viên | Vai trò trong nhóm |
+|-----|-----------|-------------|--------------------|
+| 1   |  Trần Tuần Trung   |     2A202601769      |      Thành viên            |
+| 2   |  Lương Đăng Doanh  |     2A202601209      |      Nhóm trưởng           |
+
 > Bản K3 của Lab 07. Hướng dẫn Codelabs được phát riêng trên lớp/LMS (không kèm trong repo); yêu cầu Giai đoạn 2 riêng xem [K3_VARIANT.md](K3_VARIANT.md).
 
 ---

@@ -36,7 +36,15 @@ class LocalEmbedder:
 
         self.model_name = model_name
         self._backend_name = model_name
-        self.model = SentenceTransformer(model_name)
+        try:
+            self.model = SentenceTransformer(model_name)
+        except Exception as online_error:
+            # Hugging Face may be unreachable after the model was downloaded
+            # once.  In that case, retry strictly from the local cache.
+            try:
+                self.model = SentenceTransformer(model_name, local_files_only=True)
+            except Exception:
+                raise online_error
 
     def __call__(self, text: str) -> list[float]:
         embedding = self.model.encode(text, normalize_embeddings=True)

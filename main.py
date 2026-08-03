@@ -29,14 +29,14 @@ def _select_embedder():
     if provider == "local":
         try:
             return LocalEmbedder(model_name=os.getenv("LOCAL_EMBEDDING_MODEL", LOCAL_EMBEDDING_MODEL))
-        except Exception:
-            print("Local embedder không sẵn sàng; tạm dùng mock.")
+        except Exception as exc:
+            print(f"Local embedder không sẵn sàng ({type(exc).__name__}: {exc}); tạm dùng mock.")
             return _mock_embed
     if provider == "openai":
         try:
             return OpenAIEmbedder(model_name=os.getenv("OPENAI_EMBEDDING_MODEL", OPENAI_EMBEDDING_MODEL))
-        except Exception:
-            print("OpenAI embedder không sẵn sàng; tạm dùng mock.")
+        except Exception as exc:
+            print(f"OpenAI embedder không sẵn sàng ({type(exc).__name__}: {exc}); tạm dùng mock.")
             return _mock_embed
     return _mock_embed
 

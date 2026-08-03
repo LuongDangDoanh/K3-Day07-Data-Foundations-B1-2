@@ -47,8 +47,20 @@ class SentenceChunker:
         self.max_sentences_per_chunk = max(1, max_sentences_per_chunk)
 
     def chunk(self, text: str) -> list[str]:
-        # TODO: split into sentences, group into chunks
-        raise NotImplementedError("Implement SentenceChunker.chunk")
+        if not text or not text.strip():
+            return []
+
+        # Keep punctuation with the preceding sentence.  The lookbehind also
+        # accepts a line break after a full stop, as documented by the class.
+        sentences = [
+            sentence.strip()
+            for sentence in re.split(r"(?<=[.!?])(?:\s+)", text.strip())
+            if sentence.strip()
+        ]
+        return [
+            " ".join(sentences[index : index + self.max_sentences_per_chunk])
+            for index in range(0, len(sentences), self.max_sentences_per_chunk)
+        ]
 
 
 class RecursiveChunker:
@@ -66,12 +78,53 @@ class RecursiveChunker:
         self.chunk_size = chunk_size
 
     def chunk(self, text: str) -> list[str]:
-        # TODO: implement recursive splitting strategy
-        raise NotImplementedError("Implement RecursiveChunker.chunk")
+        if not text:
+            return []
+        if self.chunk_size <= 0:
+            return [text.strip()] if text.strip() else []
+        return [piece for piece in self._split(text, self.separators) if piece]
 
     def _split(self, current_text: str, remaining_separators: list[str]) -> list[str]:
-        # TODO: recursive helper used by RecursiveChunker.chunk
-        raise NotImplementedError("Implement RecursiveChunker._split")
+        current_text = current_text.strip()
+        if not current_text:
+            return []
+        if len(current_text) <= self.chunk_size:
+            return [current_text]
+        if not remaining_separators:
+            return [
+                current_text[index : index + self.chunk_size].strip()
+                for index in range(0, len(current_text), self.chunk_size)
+                if current_text[index : index + self.chunk_size].strip()
+            ]
+
+        separator = remaining_separators[0]
+        if not separator:
+            return self._split(current_text, [])
+
+        parts = current_text.split(separator)
+        if len(parts) == 1:
+            return self._split(current_text, remaining_separators[1:])
+
+        chunks: list[str] = []
+        buffer = ""
+        for part in parts:
+            part = part.strip()
+            if not part:
+                continue
+            candidate = part if not buffer else buffer + separator + part
+            if len(candidate) <= self.chunk_size:
+                buffer = candidate
+                continue
+            if buffer:
+                chunks.extend(self._split(buffer, remaining_separators[1:]))
+            if len(part) > self.chunk_size:
+                chunks.extend(self._split(part, remaining_separators[1:]))
+                buffer = ""
+            else:
+                buffer = part
+        if buffer:
+            chunks.extend(self._split(buffer, remaining_separators[1:]))
+        return chunks
 
 
 def _dot(a: list[float], b: list[float]) -> float:
@@ -86,13 +139,28 @@ def compute_similarity(vec_a: list[float], vec_b: list[float]) -> float:
 
     Returns 0.0 if either vector has zero magnitude.
     """
-    # TODO: implement cosine similarity formula
-    raise NotImplementedError("Implement compute_similarity")
+    magnitude_a = math.sqrt(_dot(vec_a, vec_a))
+    magnitude_b = math.sqrt(_dot(vec_b, vec_b))
+    if magnitude_a == 0 or magnitude_b == 0:
+        return 0.0
+    return _dot(vec_a, vec_b) / (magnitude_a * magnitude_b)
 
 
 class ChunkingStrategyComparator:
     """Run all built-in chunking strategies and compare their results."""
 
     def compare(self, text: str, chunk_size: int = 200) -> dict:
-        # TODO: call each chunker, compute stats, return comparison dict
-        raise NotImplementedError("Implement ChunkingStrategyComparator.compare")
+        strategies = {
+            "fixed_size": FixedSizeChunker(chunk_size=chunk_size, overlap=min(50, max(0, chunk_size // 4))),
+            "by_sentences": SentenceChunker(max_sentences_per_chunk=3),
+            "recursive": RecursiveChunker(chunk_size=chunk_size),
+        }
+        comparison = {}
+        for name, chunker in strategies.items():
+            chunks = chunker.chunk(text)
+            comparison[name] = {
+                "count": len(chunks),
+                "avg_length": sum(map(len, chunks)) / len(chunks) if chunks else 0.0,
+                "chunks": chunks,
+            }
+        return comparison

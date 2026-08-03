@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K3 Retrieval Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="eyebrow">VINUNI · LAB 07</p>
+    <h1>University Services Retrieval</h1>
+    <p class="subtitle">Quan sát trực tiếp: chunking → vector search → RAG context.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Thiết lập truy xuất</h2>
+      <div class="grid two">
+        <label>Mô hình nhúng
+          <select id="embedding"><option value="mock">Mock — kiểm tra luồng code</option><option value="local">Local multilingual — benchmark thật</option></select>
+        </label>
+        <label>Chiến lược chia đoạn
+          <select id="strategy"><option value="fixed">Fixed size + overlap</option><option value="recursive">Recursive theo heading/section</option></select>
+        </label>
+        <label>Kích thước đoạn <output id="sizeValue">300</output>
+          <input id="chunkSize" type="range" min="150" max="600" step="25" value="300">
+        </label>
+        <label>Độ chồng lấn <output id="overlapValue">50</output>
+          <input id="overlap" type="range" min="0" max="150" step="10" value="50">
+        </label>
+      </div>
+      <label>Câu hỏi mẫu
+        <select id="benchmark"></select>
+      </label>
+      <label>Câu hỏi
+        <textarea id="question" rows="3" placeholder="Nhập câu hỏi về dịch vụ hoặc quy định đại học..."></textarea>
+      </label>
+      <div class="filter-row">
+        <label class="check"><input id="useFilter" type="checkbox"> Lọc theo siêu dữ liệu</label>
+        <label>Đối tượng <select id="audience"><option value="">Không lọc</option><option value="student">Sinh viên</option><option value="all">Tất cả</option><option value="faculty">Giảng viên</option><option value="staff">Nhân viên</option></select></label>
+        <label>Đơn vị <select id="department"><option value="">Không lọc</option><option value="library">Thư viện</option><option value="registrar">Phòng Đào tạo</option><option value="finance">Tài chính</option></select></label>
+      </div>
+      <button id="run">Chạy retrieval <span>→</span></button>
+      <p id="notice" class="notice">Mock chỉ để demo luồng. Dùng Local multilingual để đánh giá retrieval.</p>
+    </section>
+
+    <section class="summary" id="corpus">Đang đọc corpus…</section>
+
+    <section id="loading" class="loading hidden">Đang tạo embeddings và tìm kiếm…</section>
+    <section id="error" class="error hidden"></section>
+
+    <section id="output" class="hidden">
+      <section class="panel">
+        <h2>Nhật ký gọi công cụ</h2>
+        <p id="backend" class="badge"></p>
+        <p id="chunkCount"></p>
+        <ol id="trace" class="trace"></ol>
+      </section>
+      <section class="panel">
+        <h2>Câu trả lời của tác tử</h2>
+        <p id="answer"></p>
+        <details><summary>Prompt/context gửi vào agent</summary><pre id="prompt"></pre></details>
+      </section>
+      <section>
+        <h2>Ba đoạn bằng chứng liên quan nhất</h2>
+        <div id="results" class="results"></div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
