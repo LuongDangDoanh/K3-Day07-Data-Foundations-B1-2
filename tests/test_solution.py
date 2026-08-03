@@ -204,6 +204,24 @@ class TestEmbeddingStore(unittest.TestCase):
         scores = [r["score"] for r in results]
         self.assertEqual(scores, sorted(scores, reverse=True))
 
+    def test_search_prefers_keyword_relevant_document(self):
+        store = self._make_store()
+        docs = [
+            Document(
+                id="course",
+                content="Sinh viên đăng ký học phần qua cổng học vụ trước khi học kỳ bắt đầu.",
+                metadata={"title": "Quy định đăng ký học phần", "category": "course-registration"},
+            ),
+            Document(
+                id="library",
+                content="Thư viện cung cấp dịch vụ mượn và trả tài liệu, phòng học nhóm.",
+                metadata={"title": "Dịch vụ thư viện", "category": "library-services"},
+            ),
+        ]
+        store.add_documents(docs)
+        results = store.search("cách đăng ký học phần?", top_k=2)
+        self.assertEqual(results[0]["id"], "course")
+
 
 class TestKnowledgeBaseAgent(unittest.TestCase):
 

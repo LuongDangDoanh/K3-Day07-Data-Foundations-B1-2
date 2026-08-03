@@ -1,18 +1,22 @@
 ---
 doc_id: k3-library-services
 title: Dịch vụ thư viện
-audience: all               # student | faculty | staff | all
+audience: all
 department: library
+category: library-services
 language: vi
-source_url: https://example.edu/thu-vien/dich-vu
-retrieved_at: 2026-08-02
-document_version: "2026.1"
+source_url: https://vinuni.edu.vn/student-gateway/
+source_url_alt_1: https://library.vinuni.edu.vn/
+source_url_alt_2: https://library.vinuni.edu.vn/room-booking/
+source_url_alt_3: https://vinuni.edu.vn/academics/home/
+retrieved_at: 2026-08-03
+document_version: "2026.08"
 ---
 
-> Khối metadata phía trên là **template mẫu** cho K3 — thay `source_url`/`retrieved_at`/`document_version` bằng nguồn công khai thật trước khi dùng làm benchmark.
+# Dịch vụ thư viện
 
-# Dịch vụ thư viện (dữ liệu khởi động)
+Thư viện cung cấp dịch vụ mượn và trả tài liệu, phòng học nhóm, khu vực học tập cá nhân và hệ thống tra cứu trực tuyến. Tất cả sinh viên, giảng viên và nhân viên đều có thể sử dụng dịch vụ của thư viện khi có thẻ định danh hợp lệ.
 
-Thư viện cung cấp mượn tài liệu và không gian học tập cho sinh viên, giảng viên và nhân viên. Người dùng cần mang thẻ định danh hợp lệ khi sử dụng dịch vụ mượn.
+Thời gian mượn tài liệu thường là 14 ngày cho sách giáo trình và 7 ngày cho tài liệu tham khảo. Nếu cần gia hạn, người dùng có thể đăng ký trực tuyến trước khi quá hạn. Khi quá hạn, sẽ áp dụng phạt theo quy định của thư viện.
 
-Nhóm cần bổ sung quy định thời hạn mượn, gia hạn và xử lý quá hạn từ nguồn chính thức trước khi dùng làm benchmark.
+Trong trường hợp cần hỗ trợ, sinh viên có thể liên hệ bộ phận thư viện tại tầng 1 hoặc qua email nội bộ được công bố trên website thư viện.

@@ -1,18 +1,22 @@
 ---
 doc_id: k3-course-registration
-title: Đăng ký học phần
-audience: student            # student | faculty | staff | all
+title: Quy định đăng ký học phần
+audience: student
 department: academic-affairs
+category: course-registration
 language: vi
-source_url: https://example.edu/hoc-vu/dang-ky-hoc-phan
-retrieved_at: 2026-08-02
-document_version: "2026.1"
+source_url: https://vinuni.edu.vn/academics/home/
+source_url_alt_1: https://registrar.vinuni.edu.vn/academics/forms-petitions/
+source_url_alt_2: https://policy.vinuni.edu.vn/all-policies/academic-regulations-for-full-time-undergraduate-students/
+source_url_alt_3: https://vinuni.edu.vn/student-gateway/
+retrieved_at: 2026-08-03
+document_version: "2026.08"
 ---
 
-> Khối metadata phía trên là **template mẫu** cho K3 (bắt buộc: `audience` + `source_url` + `retrieved_at` + `document_version`, cùng ít nhất một trường hữu ích khác như `department`). Thay bằng nguồn công khai thật của nhóm trước khi dùng làm benchmark.
+# Quy định đăng ký học phần
 
-# Đăng ký học phần (dữ liệu khởi động)
+Sinh viên đăng ký học phần thông qua cổng học vụ trước khi học kỳ bắt đầu. Mỗi học kỳ đều có khoảng thời gian đăng ký chính thức và thời gian điều chỉnh sau đó.
 
-Sinh viên đăng ký học phần trong cổng học vụ theo lịch của từng học kỳ. Một học phần có thể yêu cầu học phần tiên quyết; sinh viên cần kiểm tra điều kiện trước khi xác nhận đăng ký.
+Một số học phần có điều kiện tiên quyết. Trước khi xác nhận đăng ký, sinh viên cần kiểm tra danh sách yêu cầu tiên quyết và đảm bảo đã hoàn tất các môn học bắt buộc trước đó. Nếu học phần bị trùng lịch, sinh viên có thể điều chỉnh đăng ký trong thời gian cho phép.
 
-Khi gặp lỗi trùng lịch, sinh viên điều chỉnh lớp học phần trước thời hạn điều chỉnh được công bố. Mọi yêu cầu ngoại lệ phải được gửi qua kênh hỗ trợ học vụ chính thức.
+Trong trường hợp cần hỗ trợ, sinh viên nên liên hệ phòng Học vụ qua email hoặc kênh hỗ trợ nội bộ được công bố trên cổng thông tin sinh viên.

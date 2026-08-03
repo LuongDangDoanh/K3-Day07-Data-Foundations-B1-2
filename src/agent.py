@@ -14,9 +14,26 @@ class KnowledgeBaseAgent:
     """
 
     def __init__(self, store: EmbeddingStore, llm_fn: Callable[[str], str]) -> None:
-        # TODO: store references to store and llm_fn
-        pass
+        self._store = store
+        self._llm_fn = llm_fn
 
     def answer(self, question: str, top_k: int = 3) -> str:
-        # TODO: retrieve chunks, build prompt, call llm_fn
-        raise NotImplementedError("Implement KnowledgeBaseAgent.answer")
+        retrieved = self._store.search(question, top_k=top_k)
+        if not retrieved:
+            return "I could not find relevant context in the knowledge base."
+
+        context_blocks = []
+        for index, result in enumerate(retrieved, start=1):
+            content = result.get("content", "").strip()
+            metadata = result.get("metadata", {})
+            source = metadata.get("source") or metadata.get("doc_id") or "unknown"
+            context_blocks.append(f"[{index}] Source: {source}\n{content}")
+
+        prompt = (
+            "You are a helpful assistant answering a question using the provided context.\n"
+            f"Question: {question}\n\n"
+            "Relevant context:\n"
+            + "\n\n".join(context_blocks)
+            + "\n\nAnswer concisely and base your response on the context above."
+        )
+        return self._llm_fn(prompt)

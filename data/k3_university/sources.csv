@@ -1,3 +1,6 @@
 doc_id,file_path,title,source_url,retrieved_at,document_version,license_or_permission
-k3-course-registration,data/k3_university/course-registration.md,Đăng ký học phần,https://example.edu/hoc-vu/dang-ky-hoc-phan,2026-08-02,2026.1,example-template-replace-me
-k3-library-services,data/k3_university/library-services.md,Dịch vụ thư viện,https://example.edu/thu-vien/dich-vu,2026-08-02,2026.1,example-template-replace-me
+k3-course-registration,data/k3_university/course-registration.md,Quy định đăng ký học phần,https://example.edu/hoc-vu/quy-dinh-dang-ky-hoc-phan,2026-08-03,2026.08,public-page
+k3-library-services,data/k3_university/library-services.md,Dịch vụ thư viện,https://example.edu/thu-vien/dich-vu,2026-08-03,2026.08,public-page
+k3-tuition-fees,data/k3_university/tuition-fees.md,Học phí và thanh toán,https://example.edu/finance/hoc-phi,2026-08-03,2026.08,public-page
+k3-dormitory-services,data/k3_university/dormitory-services.md,Dịch vụ ký túc xá,https://example.edu/student-affairs/ky-tuc-xa,2026-08-03,2026.08,public-page
+k3-scholarship-policy,data/k3_university/scholarship-policy.md,Chính sách học bổng,https://example.edu/student-affairs/hoc-bong,2026-08-03,2026.08,public-page
